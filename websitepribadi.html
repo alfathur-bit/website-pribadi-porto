@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- === SEO & META TAGS (DITAMBAHKAN) === -->
+  <meta name="description" content="Alfathur Pakaya - Multimedia Specialist, Photographer & Videographer profesional dengan pengalaman 10+ tahun. Spesialis portrait, landscape, dan cinematography di Gorontalo.">
+  <meta name="keywords" content="Photographer Gorontalo, Videographer, Alfathur Pakaya, InfinityLensa, Cyber Security">
+  <meta name="author" content="Alfathur Pakaya">
+  
+  <!-- Open Graph (Untuk WhatsApp, Facebook, Instagram Preview) -->
+  <meta property="og:title" content="Alfathur Pakaya | InfinityLensa">
+  <meta property="og:description" content="Multimedia Specialist | Photographer | Videographer - Menangkap momen melalui lensa.">
+  <meta property="og:type" content="website">
+  <!-- ==> GANTI DENGAN URL WEBSITE ANDA SAAT ONLINE -->
+  <meta property="og:url" content="https://namadomainanda.com">
+  
+  <!-- ==> GANTI DENGAN URL GAMBAR PREVIEW (Ukuran 1200x630 pixel) -->
+  <!-- Gambar ini akan muncul saat link website Anda di-share -->
+  <meta property="og:image" content="https://placehold.co/1200x630/0a0a0a/ffffff?text=Preview+Website">
+  
+  <title>Alfathur Pakaya | InfinityLensa - Multimedia Specialist</title>
+
+  <!-- Favicon -->
+  <!-- ==> GANTI DENGAN URL FAVICON ANDA (Ukuran 32x32 atau 16x16 pixel) -->
+  <link rel="icon" type="image/x-icon" href="https://placehold.co/32x32/0a0a0a/ffffff?text=IL">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Structured Data (Untuk SEO Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alfathur Pakaya",
+    "jobTitle": "Multimedia Specialist",
+    "url": "https://namadomainanda.com",
+    "sameAs": [
+      "https://instagram.com/infinitylensa",
+      "https://wa.me/6281938771241"
+    ]
+  }
+  </script>
+  
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-light: #f5f5f5;
+      --fg-light: #ffffff;
+      --fg-dark: #0a0a0a;
+      --accent: #ffffff;
+      --muted: #a3a3a3; /* Diperbaiki kontrasnya */
+      --border: rgba(255,255,255,0.1);
+      --border-dark: rgba(10,10,10,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-dark);
+      color: var(--fg-light);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Skip Link (Aksesibilitas) */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      color: black;
+      padding: 1rem 2rem;
+      z-index: 9999;
+      transition: top 0.3s;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .skip-link:focus {
+      top: 10px;
+    }
+
+    /* Focus Visible (Aksesibilitas Keyboard) */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--muted);
+      border-radius: 3px;
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link:focus::after {
+      transform: translateX(0);
+    }
+
+    /* Background Patterns */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 40%);
+    }
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+    }
+
+    /* Floating shapes */
+    .float-shape {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.08);
+      animation: float 20s ease-in-out infinite;
+    }
+    .float-shape:nth-child(1) { width: 300px; height: 300px; top: 10%; right: -100px; border-radius: 50%; }
+    .float-shape:nth-child(2) { width: 200px; height: 200px; bottom: 20%; left: -50px; animation-delay: -5s; }
+    .float-shape:nth-child(3) { width: 150px; height: 150px; top: 60%; right: 10%; border-radius: 50%; animation-delay: -10s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-10px, 20px) rotate(-3deg); }
+    }
+
+    /* Components */
+    .section-light {
+      background: var(--bg-light);
+      color: var(--fg-dark);
+    }
+
+    .skill-card {
+      border: 1px solid var(--border);
+      transition: all 0.4s ease;
+    }
+    .skill-card:hover {
+      background: rgba(255,255,255,0.02);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-5px);
+    }
+    .skill-card-light {
+      border-color: var(--border-dark);
+    }
+    .skill-card-light:hover {
+      background: rgba(10,10,10,0.02);
+      border-color: rgba(10,10,10,0.2);
+    }
+
+    .achievement-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.4s ease;
+    }
+    .achievement-card:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    .achievement-card-light {
+      background: rgba(10,10,10,0.02);
+      border-color: rgba(10,10,10,0.1);
+    }
+
+    /* Button Effects */
+    .btn-primary {
+      position: relative;
+      background: transparent;
+      border: 1px solid currentColor;
+      overflow: hidden;
+      transition: color 0.4s ease;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .btn-primary:hover::before {
+      transform: translateY(0);
+    }
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+      transition: color 0.4s ease;
+    }
+    .btn-primary:hover span {
+      color: var(--bg-dark);
+    }
+    .btn-primary-dark:hover span {
+      color: var(--fg-light);
+    }
+
+    /* Text Reveal Animation */
+    .text-reveal { overflow: hidden; display: block; }
+    .text-reveal-content {
+      display: block;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .text-reveal.active .text-reveal-content {
+      transform: translateY(0);
+    }
+    .animated-line {
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .animated-line.active { width: 100%; }
+
+    /* Gallery */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    .hamburger span {
+      transition: all 0.3s ease;
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: white;
+      margin: 5px 0;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link untuk Aksesibilitas -->
+  <a href="#about" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-6 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent backdrop-blur-sm" role="navigation" aria-label="Navigasi Utama">
+    <a href="#" class="font-display text-2xl md:text-3xl font-medium tracking-tight magnetic">InfinityLensa</a>
+    
+    <div class="hidden md:flex items-center gap-10">
+      <a href="#about" class="nav-link text-sm tracking-widest uppercase font-light">Tentang</a>
+      <a href="#achievements" class="nav-link text-sm tracking-widest uppercase font-light">Prestasi</a>
+      <a href="#skills" class="nav-link text-sm tracking-widest uppercase font-light">Keahlian</a>
+      <a href="#gallery" class="nav-link text-sm tracking-widest uppercase font-light">Galeri</a>
+      <a href="#contact" class="nav-link text-sm tracking-widest uppercase font-light">Kontak</a>
+    </div>
+
+    <button class="hamburger md:hidden flex flex-col justify-center items-center p-2 z-50" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu fixed inset-0 bg-black z-40 flex flex-col items-center justify-center gap-8" aria-hidden="true">
+    <a href="#about" class="mobile-nav-link font-display text-4xl font-light">Tentang</a>
+    <a href="#achievements" class="mobile-nav-link font-display text-4xl font-light">Prestasi</a>
+    <a href="#skills" class="mobile-nav-link font-display text-4xl font-light">Keahlian</a>
+    <a href="#gallery" class="mobile-nav-link font-display text-4xl font-light">Galeri</a>
+    <a href="#contact" class="mobile-nav-link font-display text-4xl font-light">Kontak</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="grid-pattern" aria-hidden="true"></div>
+    <div class="float-shape" aria-hidden="true"></div>
+    <div class="float-shape" aria-hidden="true"></div>
+    <div class="float-shape" aria-hidden="true"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div class="text-reveal mb-4">
+        <p class="text-reveal-content text-sm md:text-base tracking-[0.3em] uppercase font-light text-neutral-400">
+          InfinityLensa
+        </p>
+      </div>
+      
+      <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light leading-none mb-6">
+        <span class="text-reveal block"><span class="text-reveal-content block">Alfathur</span></span>
+        <span class="text-reveal block"><span class="text-reveal-content block">Pakaya</span></span>
+      </h1>
+      
+      <div class="animated-line h-px bg-white/20 mx-auto my-8 max-w-md"></div>
+      
+      <div class="text-reveal">
+        <p class="text-reveal-content text-lg md:text-xl font-light text-neutral-300 tracking-wide">
+          Multimedia Specialist | Photographer | Videographer
+        </p>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3" aria-hidden="true">
+      <span class="text-xs tracking-widest uppercase text-neutral-500">Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="relative py-32 md:py-48 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+        
+        <!-- ================================================== -->
+        <!-- BAGIAN 1: FOTO PROFIL -->
+        <!-- GANTI src DIBAWAH INI DENGAN URL FOTO PROFIL ANDA -->
+        <!-- Ukuran ideal: 800x1000 pixel (Vertikal) -->
+        <!-- ================================================== -->
+        <div class="reveal relative aspect-[4/5] bg-neutral-900 overflow-hidden group">
+          <img 
+            src="https://image2url.com/r2/default/files/1772040399309-8d121b0b-b9dc-45fa-97b3-2264b5dab73e.jpeg" 
+            alt="Foto profil Alfathur Pakaya" 
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          >
+          <div class="absolute inset-4 border border-white/10 pointer-events-none"></div>
+        </div>
+        <!-- ================================================== -->
+
+        <!-- Content -->
+        <div>
+          <span class="reveal text-sm tracking-[0.3em] uppercase text-neutral-400 mb-6 block">Tentang Saya</span>
+          <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light mb-8 leading-tight">
+            Menangkap<br>Momen<br>Melalui Lensa
+          </h2>
+          <div class="space-y-6 text-neutral-300 font-light leading-relaxed">
+            <p class="reveal reveal-delay-2">
+              Saya adalah seorang profesional yang bersemangat dalam hal kreativitas, terutama dalam bidang multimedia. Perjalanan saya dimulai sejak kelas 3 SD, di mana saya pertama kali mengenal dan mulai mengoperasikan kamera.
+            </p>
+            <p class="reveal reveal-delay-3">
+              Dengan pengalaman bertahun-tahun, saya telah menguasai berbagai software editing dan peralatan studio profesional, termasuk drone, kamera profesional, dan peralatan shooting lainnya.
+            </p>
+          </div>
+          
+          <div class="reveal reveal-delay-4 mt-10 flex gap-8">
+            <div>
+              <span class="font-display text-4xl md:text-5xl font-light">10+</span>
+              <p class="text-sm text-neutral-400 mt-1">Tahun Pengalaman</p>
+            </div>
+            <div>
+              <span class="font-display text-4xl md:text-5xl font-light">100+</span>
+              <p class="text-sm text-neutral-400 mt-1">Proyek Selesai</p>
+            </div>
+            <div>
+              <span class="font-display text-4xl md:text-5xl font-light">50+</span>
+              <p class="text-sm text-neutral-400 mt-1">Klien Puas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements" class="section-light py-32 md:py-48 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="reveal text-sm tracking-[0.3em] uppercase text-neutral-500 mb-6 block">Perjalanan Saya</span>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light">Prestasi</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <article class="reveal achievement-card achievement-card-light p-8 md:p-10 relative">
+          <span class="absolute top-6 right-6 font-display text-sm opacity-40">2023</span>
+          <div class="mb-6">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1">
+              <polygon points="24,4 29,18 44,18 32,28 37,44 24,34 11,44 16,28 4,18 19,18"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl md:text-3xl mb-3">Juara 1 Cyber Security</h3>
+          <p class="text-neutral-600 font-light mb-4">Tingkat Provinsi Gorontalo</p>
+          <div class="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium">
+            LKS - Lomba Kejuruan Siswa
+          </div>
+          <p class="mt-6 pt-6 border-t border-black/10 text-neutral-500 text-sm font-light">
+            Mewakili Provinsi Gorontalo di tingkat Nasional
+          </p>
+        </article>
+
+        <article class="reveal reveal-delay-1 achievement-card achievement-card-light p-8 md:p-10 relative">
+          <span class="absolute top-6 right-6 font-display text-sm opacity-40">2024</span>
+          <div class="mb-6">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="24" cy="24" r="20"/>
+              <path d="M24 14v10l7 4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl md:text-3xl mb-3">Juara 3 Cyber Security</h3>
+          <p class="text-neutral-600 font-light mb-4">Tingkat Provinsi Gorontalo</p>
+          <div class="inline-block px-4 py-2 bg-black/5 rounded-full text-sm font-medium">
+            LKS - Lomba Kejuruan Siswa
+          </div>
+          <p class="mt-6 pt-6 border-t border-black/10 text-neutral-500 text-sm font-light">
+            Konsistensi prestasi di bidang keamanan siber
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-32 md:py-48 px-6 md:px-12 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="reveal text-sm tracking-[0.3em] uppercase text-neutral-400 mb-6 block">Bidang Keahlian</span>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light">Apa Yang Saya Kerjakan</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Skill 1 -->
+        <article class="reveal skill-card p-8 md:p-10 group">
+          <div class="mb-8">
+            <svg class="w-14 h-14 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="6" y="14" width="44" height="32" rx="4"/>
+              <circle cx="28" cy="30" r="10"/>
+              <circle cx="28" cy="30" r="4"/>
+              <rect x="36" y="18" width="10" height="5" rx="1"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl md:text-3xl mb-4">Photography</h3>
+          <p class="text-neutral-300 font-light leading-relaxed mb-6">
+            Mengabadikan momen berharga dengan sentuhan artistik. Spesialisasi dalam portrait, landscape, dan product photography.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Portrait</span>
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Landscape</span>
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Product</span>
+          </div>
+        </article>
+
+        <!-- Skill 2 -->
+        <article class="reveal reveal-delay-1 skill-card p-8 md:p-10 group">
+          <div class="mb-8">
+            <svg class="w-14 h-14 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="4" y="12" width="32" height="32" rx="4"/>
+              <polygon points="52,28 36,18 36,38"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl md:text-3xl mb-4">Videography</h3>
+          <p class="text-neutral-300 font-light leading-relaxed mb-6">
+            Membuat konten video berkualitas tinggi untuk berbagai kebutuhan, dari dokumentasi hingga konten kreatif.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Documentary</span>
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Commercial</span>
+          </div>
+        </article>
+
+        <!-- Skill 3 -->
+        <article class="reveal reveal-delay-2 skill-card p-8 md:p-10 group">
+          <div class="mb-8">
+            <svg class="w-14 h-14 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="28" cy="28" r="22"/>
+              <circle cx="28" cy="28" r="14"/>
+              <circle cx="28" cy="28" r="6"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl md:text-3xl mb-4">Cinematography</h3>
+          <p class="text-neutral-300 font-light leading-relaxed mb-6">
+            Menghasilkan karya visual sinematik dengan pencahayaan, komposisi, dan gerakan kamera yang artistik.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Film</span>
+            <span class="text-xs px-3 py-1 border border-white/10 rounded-full">Music Video</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section-light py-32 md:py-48 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <span class="reveal text-sm tracking-[0.3em] uppercase text-neutral-500 mb-6 block">Portofolio</span>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light">Galeri Karya</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        
+        <!-- ================================================== -->
+        <!-- BAGIAN 2: GALERI FOTO -->
+        <!-- GANTI src SETIAP ITEM DIBAWAH INI DENGAN URL FOTO KARYA ANDA -->
+        <!-- Ukuran ideal: 600x600 pixel (Square) -->
+        <!-- ================================================== -->
+
+        <!-- Galeri Item 1 -->
+        <article class="reveal gallery-item">
+          <img src="https://image2url.com/r2/default/images/1771986710395-b1331130-bc17-4d8d-98a5-0c3cade9a8c5.png" alt="gambar" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="text-white text-sm font-light">Portrait</span>
+          </div>
+        </article>
+
+        <!-- Galeri Item 2 -->
+        <article class="reveal reveal-delay-1 gallery-item">
+          <img src="https://image2url.com/r2/default/files/1772039306766-c309d34f-47e9-488c-9258-f1b91c7edc17.webp" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="text-white text-sm font-light">Model</span>
+          </div>
+        </article>
+
+        <!-- Galeri Item 3 -->
+        <article class="reveal reveal-delay-2 gallery-item">
+          <img src="https://image2url.com/r2/default/files/1772039442858-d79694e5-db09-4433-97ad-0651f9cc1de2.webp" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="text-white text-sm font-light">Moon</span>
+          </div>
+        </article>
+
+        <!-- Galeri Item 4 -->
+        <article class="reveal reveal-delay-1 gallery-item">
+          <img src="https://image2url.com/r2/default/files/1772039532100-74178715-e34a-4c24-9443-f09a763402b3.webp" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="text-white text-sm font-light">Moon</span>
+          </div>
+        </article>
+
+        <!-- Galeri Item 5 -->
+        <article class="reveal reveal-delay-2 gallery-item">
+          <img src="https://image2url.com/r2/default/files/1772039596182-8b4155c1-760f-409e-b58d-bdb4f2b1ff2c.webp" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="text-white text-sm font-light">Moon</span>
+          </div>
+        </article>
+
+        <!-- Galeri Item 6 -->
+        <article class="reveal reveal-delay-3 gallery-item">
+          <img src="https://placehold.co/600x600/1a1a1a/666666?text=Karya+6" alt="Deskripsi Karya 6" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="text-white text-sm font-light">Drone Shot</span>
+          </div>
+        </article>
+        <!-- ================================================== -->
+
+      </div>
+
+      <div class="reveal text-center mt-12">
+        <a href="https://instagram.com/infinitylensa" target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary-dark inline-flex items-center gap-3 px-8 py-4">
+          <span>Lihat Lebih Banyak di Instagram</span>
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Section -->
+  <section class="py-32 md:py-48 px-6 md:px-12 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-black via-neutral-900/50 to-black"></div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <svg class="reveal w-12 h-12 mx-auto mb-10 text-neutral-600" viewBox="0 0 48 48" fill="currentColor">
+        <path d="M12 24c-4.4 0-8-3.6-8-8s3.6-8 8-8c1.2 0 2.4.3 3.4.8C13.2 6.4 10 4 6 4h2c6.6 0 12 5.4 12 12 0 4.4-3.6 8-8 8zm24 0c-4.4 0-8-3.6-8-8s3.6-8 8-8c1.2 0 2.4.3 3.4.8C37.2 6.4 34 4 30 4h2c6.6 0 12 5.4 12 12 0 4.4-3.6 8-8 8z"/>
+      </svg>
+      <blockquote class="reveal reveal-delay-1 font-display text-3xl md:text-4xl lg:text-5xl font-light leading-relaxed mb-8">
+        "Setiap frame adalah kesempatan untuk menceritakan sebuah kisah yang tak terlupakan."
+      </blockquote>
+      <cite class="reveal reveal-delay-2 text-neutral-400 font-light not-italic">— Alfathur Pakaya</cite>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-light py-32 md:py-48 px-6 md:px-12">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="reveal text-sm tracking-[0.3em] uppercase text-neutral-500 mb-6 block">Mari Terhubung</span>
+      <h2 class="reveal reveal-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-light mb-8">
+        Punya Proyek Menarik?
+      </h2>
+      <p class="reveal reveal-delay-2 text-neutral-600 font-light text-lg md:text-xl max-w-2xl mx-auto mb-12">
+        Saya selalu terbuka untuk diskusi dan kolaborasi proyek multimedia. Jangan ragu untuk menghubungi saya.
+      </p>
+      
+      <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <a href="https://wa.me/6281938771241" target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary-dark px-10 py-4 text-lg tracking-wider inline-flex items-center justify-center gap-3">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/infinitylensa" target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary-dark px-10 py-4 text-lg tracking-wider inline-flex items-center justify-center gap-3">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-6 md:px-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-neutral-400 text-sm font-light">
+        2025 Alfathur Pakaya. Dibuat dengan dedikasi.
+      </p>
+      <a href="#" class="text-sm text-neutral-400 hover:text-white transition-colors">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Elements
+      const hamburger = document.querySelector('.hamburger');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      const reveals = document.querySelectorAll('.reveal');
+      const textReveals = document.querySelectorAll('.text-reveal');
+      const animatedLine = document.querySelector('.animated-line');
+
+      // Mobile Menu Toggle with A11Y
+      if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', function() {
+          const isOpen = hamburger.classList.toggle('active');
+          mobileMenu.classList.toggle('open');
+          
+          // A11Y Attributes
+          hamburger.setAttribute('aria-expanded', isOpen);
+          mobileMenu.setAttribute('aria-hidden', !isOpen);
+          
+          // Prevent scroll when menu open
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+
+        // Close with Escape Key
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+            hamburger.click();
+          }
+        });
+      }
+
+      // Close menu on link click
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if(mobileMenu.classList.contains('open')) {
+            hamburger.click();
+          }
+        });
+      });
+
+      // Intersection Observer for Animations
+      const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      reveals.forEach(el => observer.observe(el));
+      textReveals.forEach(el => observer.observe(el));
+      if(animatedLine) observer.observe(animatedLine);
+
+      // Hero Animation Trigger
+      setTimeout(() => {
+        textReveals.forEach((el, i) => {
+          setTimeout(() => el.classList.add('active'), i * 150);
+        });
+        if(animatedLine) {
+          setTimeout(() => animatedLine.classList.add('active'), 600);
+        }
+      }, 300);
+
+      // Magnetic Effect
+      const magneticEls = document.querySelectorAll('.magnetic');
+      magneticEls.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+        el.addEventListener('mouseleave', () => el.style.transform = 'translate(0,0)');
+      });
+    });
+  </script>
+</body>
+</html>
